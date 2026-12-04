@@ -500,7 +500,18 @@
             <span class="goal-kicker">목표</span>
             <span class="dday-badge" id="ddayBadge" style="display:none;"></span>
           </div>
-          <button type="button" class="edit-link" id="editGoalBtn">수정</button>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button type="button" class="edit-link" id="editGoalBtn">수정</button>
+            <button type="button" class="edit-link" id="quickDeleteGoalBtn" style="color:var(--danger);">삭제</button>
+          </div>
+        </div>
+
+        <div class="confirm-bar" id="quickDeleteConfirm" style="margin-bottom:12px;">
+          <span>이 목표와 아래 할 일을 지울까요?</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-ghost" id="cancelQuickDeleteBtn" style="padding:4px 9px;font-size:12px;">아니오</button>
+            <button type="button" class="btn btn-danger" id="confirmQuickDeleteBtn" style="padding:4px 9px;font-size:12px;">지우기</button>
+          </div>
         </div>
 
         <div id="goalDisplay">
@@ -544,6 +555,11 @@
             <div class="progress-fill" id="progressFill"></div>
           </div>
         </div>
+
+        <div id="noGoalState" style="display:none;padding:12px 0;">
+          <p style="margin:0 0 12px;color:var(--text-sub);font-size:14px;">아직 목표가 없어요. 새 목표를 만들어 보세요.</p>
+          <button type="button" class="btn btn-primary" id="createFirstGoalBtn">+ 새 목표 만들기</button>
+        </div>
       </div>
     </section>
 
@@ -572,6 +588,7 @@
       const GOAL_PREFIX = "goal:";
       const TODO_PREFIX = "todo:";
       const ACTIVE_KEY = "active_goal_id";
+      const INIT_KEY = "goal_todo_initialized";
 
       let goals = [];
       let todos = [];
@@ -600,7 +617,7 @@
           } catch (_) {}
         }
 
-        if (goals.length === 0) {
+        if (goals.length === 0 && !localStorage.getItem(INIT_KEY)) {
           seedInitialData();
         }
 
@@ -637,6 +654,7 @@
         starterTodos.forEach((t) => {
           localStorage.setItem(TODO_PREFIX + t.id, JSON.stringify(t));
         });
+        localStorage.setItem(INIT_KEY, "1");
         goals = [g1];
         todos = starterTodos;
       }
@@ -675,11 +693,6 @@
       }
 
       function render() {
-        const goal = getActiveGoal();
-        if (!goal) return;
-        activeGoalId = goal.id;
-        sessionStorage.setItem(ACTIVE_KEY, activeGoalId);
-
         const tabsEl = document.getElementById("goalTabs");
         tabsEl.innerHTML = "";
         goals.forEach((g) => {
@@ -690,6 +703,7 @@
           btn.addEventListener("click", () => {
             activeGoalId = g.id;
             closeGoalEditor();
+            document.getElementById("quickDeleteConfirm").classList.remove("open");
             render();
           });
           tabsEl.appendChild(btn);
@@ -707,6 +721,7 @@
             deadline: "",
             createdAt: Date.now()
           };
+          localStorage.setItem(INIT_KEY, "1");
           goals.push(newGoal);
           saveGoal(newGoal);
           activeGoalId = newGoal.id;
@@ -715,6 +730,29 @@
           document.getElementById("goalTitleInput").select();
         });
         tabsEl.appendChild(addGoalBtn);
+
+        const goal = getActiveGoal();
+        const hasGoal = !!goal;
+        document.getElementById("editGoalBtn").style.display = hasGoal ? "inline-block" : "none";
+        document.getElementById("quickDeleteGoalBtn").style.display = hasGoal ? "inline-block" : "none";
+        document.getElementById("noGoalState").style.display = hasGoal ? "none" : "block";
+        document.getElementById("todoInput").disabled = !hasGoal;
+        document.querySelector(".add-btn").disabled = !hasGoal;
+
+        if (!goal) {
+          activeGoalId = null;
+          document.getElementById("goalDisplay").style.display = "none";
+          document.getElementById("progressWrap").style.display = "none";
+          document.getElementById("ddayBadge").style.display = "none";
+          document.getElementById("clearDoneBtn").style.display = "none";
+          document.getElementById("todoList").innerHTML = '<li class="empty-state">목표를 먼저 만들어 주세요.</li>';
+          return;
+        }
+
+        document.getElementById("goalDisplay").style.display = document.getElementById("goalEditor").classList.contains("open") ? "none" : "block";
+        document.getElementById("progressWrap").style.display = document.getElementById("goalEditor").classList.contains("open") ? "none" : "flex";
+        activeGoalId = goal.id;
+        sessionStorage.setItem(ACTIVE_KEY, activeGoalId);
 
         document.getElementById("goalTitle").textContent = goal.title;
         const noteEl = document.getElementById("goalNote");
@@ -864,7 +902,7 @@
         document.getElementById("goalTitleInput").value = goal.title;
         document.getElementById("goalNoteInput").value = goal.note || "";
         document.getElementById("goalDeadlineInput").value = goal.deadline || "";
-        document.getElementById("deleteGoalBtn").style.display = goals.length > 1 ? "inline-block" : "none";
+        document.getElementById("deleteGoalBtn").style.display = "inline-block";
         document.getElementById("deleteGoalConfirm").classList.remove("open");
         document.getElementById("goalDisplay").style.display = "none";
         document.getElementById("progressWrap").style.display = "none";
@@ -907,16 +945,47 @@
         document.getElementById("deleteGoalConfirm").classList.remove("open");
       });
 
-      document.getElementById("confirmDeleteGoalBtn").addEventListener("click", () => {
-        if (goals.length <= 1) return;
+      function deleteActiveGoal() {
         const delId = activeGoalId;
+        if (!delId) return;
+        localStorage.setItem(INIT_KEY, "1");
         todos.filter((t) => t.goalId === delId).forEach((t) => removeTodoFromStorage(t.id));
         todos = todos.filter((t) => t.goalId !== delId);
         goals = goals.filter((g) => g.id !== delId);
         removeGoalFromStorage(delId);
-        activeGoalId = goals[0].id;
+        activeGoalId = goals.length > 0 ? goals[0].id : null;
+        document.getElementById("quickDeleteConfirm").classList.remove("open");
         closeGoalEditor();
         render();
+      }
+
+      document.getElementById("confirmDeleteGoalBtn").addEventListener("click", deleteActiveGoal);
+
+      document.getElementById("quickDeleteGoalBtn").addEventListener("click", () => {
+        document.getElementById("quickDeleteConfirm").classList.toggle("open");
+      });
+
+      document.getElementById("cancelQuickDeleteBtn").addEventListener("click", () => {
+        document.getElementById("quickDeleteConfirm").classList.remove("open");
+      });
+
+      document.getElementById("confirmQuickDeleteBtn").addEventListener("click", deleteActiveGoal);
+
+      document.getElementById("createFirstGoalBtn").addEventListener("click", () => {
+        const newGoal = {
+          id: uid("g_"),
+          title: "새 목표",
+          note: "",
+          deadline: "",
+          createdAt: Date.now()
+        };
+        localStorage.setItem(INIT_KEY, "1");
+        goals.push(newGoal);
+        saveGoal(newGoal);
+        activeGoalId = newGoal.id;
+        render();
+        openGoalEditor();
+        document.getElementById("goalTitleInput").select();
       });
 
       document.getElementById("addForm").addEventListener("submit", (e) => {
