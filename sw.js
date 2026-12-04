@@ -1,4 +1,4 @@
-const CACHE_NAME = "goal-todo-pwa-v2";
+const CACHE_NAME = "goal-todo-pwa-v3";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
