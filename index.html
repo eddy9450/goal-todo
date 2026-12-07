@@ -1,15 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-theme="paper">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>목표 투두</title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="목표 투두" />
-  <meta name="theme-color" content="#faf9f6" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="icon.svg" />
   <style>
     :root {
       --bg: #faf9f6;
@@ -24,10 +18,14 @@
       --accent: #c85a32;
       --danger: #b83b3b;
       --radius: 10px;
+      --check-radius: 50%;
+      --habit-check-radius: 6px;
+      --font-body: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      --font-title: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
     }
 
     @media (prefers-color-scheme: dark) {
-      :root {
+      :root[data-theme="paper"] {
         --bg: #131312;
         --surface: #1b1b1a;
         --surface-subtle: #232321;
@@ -42,6 +40,92 @@
       }
     }
 
+    /* Theme: Deep Dark Olive */
+    :root[data-theme="olive"] {
+      --bg: #171915;
+      --surface: #1f221c;
+      --surface-subtle: #282c24;
+      --text: #edeae1;
+      --text-sub: #9ea395;
+      --text-faint: #676c60;
+      --hairline: rgba(237, 234, 225, 0.11);
+      --ink: #8fa382;
+      --ink-text: #171915;
+      --accent: #a3b895;
+      --danger: #d9776c;
+    }
+
+    /* Theme: Monotone Editorial */
+    :root[data-theme="monotone"] {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-subtle: #f2f2f2;
+      --text: #0a0a0a;
+      --text-sub: #555555;
+      --text-faint: #999999;
+      --hairline: #111111;
+      --ink: #0a0a0a;
+      --ink-text: #ffffff;
+      --accent: #0a0a0a;
+      --danger: #b00020;
+      --radius: 0px;
+      --check-radius: 0px;
+      --habit-check-radius: 0px;
+    }
+
+    /* Theme: Grid Paper Notebook */
+    :root[data-theme="grid"] {
+      --bg: #faf7ee;
+      --surface: #fdfbf5;
+      --surface-subtle: #f0ebe0;
+      --text: #1b263b;
+      --text-sub: #5c677d;
+      --text-faint: #979dac;
+      --hairline: rgba(27, 38, 59, 0.14);
+      --ink: #1e2d4d;
+      --ink-text: #faf7ee;
+      --accent: #8b2635;
+      --danger: #a4161a;
+      --radius: 4px;
+      --font-title: Hahmlet, Pretendard, Georgia, serif;
+    }
+
+    :root[data-theme="grid"] body {
+      background-image:
+        linear-gradient(to right, rgba(27, 38, 59, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(27, 38, 59, 0.045) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Theme: Retro Classic OS */
+    :root[data-theme="retro"] {
+      --bg: #e5e5e5;
+      --surface: #ffffff;
+      --surface-subtle: #d6d6d6;
+      --text: #111111;
+      --text-sub: #444444;
+      --text-faint: #777777;
+      --hairline: #111111;
+      --ink: #111111;
+      --ink-text: #ffffff;
+      --accent: #111111;
+      --danger: #9e1b1b;
+      --radius: 0px;
+      --check-radius: 0px;
+      --habit-check-radius: 0px;
+      --font-body: Galmuri11, "JetBrains Mono", ui-monospace, Pretendard, monospace;
+      --font-title: Galmuri11, "JetBrains Mono", ui-monospace, Pretendard, monospace;
+    }
+
+    :root[data-theme="retro"] .goals-section,
+    :root[data-theme="retro"] .todos-section,
+    :root[data-theme="retro"] .habits-section {
+      background: var(--surface);
+      border: 1.5px solid #111111;
+      padding: 14px;
+      box-shadow: 3px 3px 0 #111111;
+    }
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -52,7 +136,7 @@
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-family: var(--font-body);
       line-height: 1.45;
       min-height: 100%;
       -webkit-font-smoothing: antialiased;
@@ -61,22 +145,60 @@
     .app {
       max-width: 900px;
       margin: 0 auto;
-      padding: calc(20px + env(safe-area-inset-top)) 20px calc(44px + env(safe-area-inset-bottom));
+      padding: calc(14px + env(safe-area-inset-top)) 20px calc(48px + env(safe-area-inset-bottom));
       display: grid;
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 6px;
+    }
+
+    .app-brand {
+      font-family: var(--font-title);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .settings-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text-sub);
+      border-radius: var(--radius);
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .settings-trigger:hover {
+      color: var(--text);
+      border-color: var(--text-sub);
     }
 
     @media (min-width: 760px) {
       .app {
-        padding: 40px 32px 60px;
+        padding: 32px 32px 60px;
         grid-template-columns: 300px 1fr;
         align-items: start;
-        gap: 44px;
+        gap: 22px 44px;
+      }
+      .topbar {
+        grid-column: 1 / -1;
       }
       .goals-section {
         position: sticky;
-        top: 36px;
+        top: 32px;
       }
     }
 
@@ -107,6 +229,7 @@
 
     .section-title {
       margin: 0;
+      font-family: var(--font-title);
       font-size: 13px;
       font-weight: 700;
       letter-spacing: -0.01em;
@@ -179,7 +302,8 @@
       font-weight: 650;
       letter-spacing: -0.015em;
       color: var(--text);
-      word-break: break-word;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
       cursor: pointer;
     }
 
@@ -202,7 +326,7 @@
     .icon-btn {
       width: 26px;
       height: 26px;
-      border-radius: 6px;
+      border-radius: calc(var(--radius) * 0.6);
       border: none;
       background: transparent;
       color: var(--text-faint);
@@ -231,7 +355,7 @@
       margin-top: 8px;
       padding: 8px 10px;
       background: var(--surface-subtle);
-      border-radius: 8px;
+      border-radius: calc(var(--radius) * 0.8);
       font-size: 12.5px;
       color: var(--text-sub);
     }
@@ -247,7 +371,7 @@
       margin-top: 8px;
       padding: 10px;
       background: var(--surface-subtle);
-      border-radius: 8px;
+      border-radius: calc(var(--radius) * 0.8);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -258,7 +382,7 @@
       border: 1px solid var(--hairline);
       background: var(--surface);
       color: var(--text);
-      border-radius: 7px;
+      border-radius: calc(var(--radius) * 0.7);
       padding: 7px 10px;
       font-size: 13.5px;
       font-family: inherit;
@@ -279,7 +403,7 @@
       border: 1px solid var(--hairline);
       background: var(--surface);
       color: var(--text);
-      border-radius: 7px;
+      border-radius: calc(var(--radius) * 0.7);
       padding: 5px 8px;
       font-size: 12.5px;
       font-family: inherit;
@@ -288,7 +412,7 @@
 
     .btn-sm {
       border: none;
-      border-radius: 7px;
+      border-radius: calc(var(--radius) * 0.7);
       padding: 6px 11px;
       font-size: 12px;
       font-weight: 600;
@@ -313,7 +437,7 @@
       margin-top: 10px;
       padding: 10px;
       background: var(--surface-subtle);
-      border-radius: 8px;
+      border-radius: calc(var(--radius) * 0.8);
       flex-direction: column;
       gap: 8px;
     }
@@ -355,7 +479,7 @@
 
     .add-btn {
       border: none;
-      border-radius: 8px;
+      border-radius: calc(var(--radius) * 0.8);
       background: var(--surface-subtle);
       color: var(--text);
       padding: 6px 12px;
@@ -438,7 +562,7 @@
       flex: 0 0 auto;
       width: 20px;
       height: 20px;
-      border-radius: 50%;
+      border-radius: var(--check-radius);
       border: 1.5px solid var(--text-faint);
       background: transparent;
       color: var(--ink-text);
@@ -458,14 +582,13 @@
       border-color: var(--ink);
     }
 
-    /* Square-ish check for daily habits to subtly distinguish from one-off todos */
     .habit-row .check-btn {
-      border-radius: 6px;
+      border-radius: var(--habit-check-radius);
     }
     .habit-row.done .check-btn {
       background: var(--accent);
       border-color: var(--accent);
-      color: #ffffff;
+      color: var(--ink-text);
     }
 
     .row-main {
@@ -479,7 +602,8 @@
     .row-text {
       font-size: 15px;
       color: var(--text);
-      word-break: break-word;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
       cursor: pointer;
     }
 
@@ -512,7 +636,7 @@
     .day-dot {
       width: 6px;
       height: 6px;
-      border-radius: 50%;
+      border-radius: var(--habit-check-radius);
       background: var(--hairline);
     }
     .day-dot.filled {
@@ -536,10 +660,165 @@
       color: var(--text-faint);
       font-size: 13.5px;
     }
+
+    /* Settings Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.45);
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--hairline);
+      border-radius: calc(var(--radius) * 1.4) calc(var(--radius) * 1.4) 0 0;
+      padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    @media (min-width: 600px) {
+      .modal-sheet {
+        border-radius: calc(var(--radius) * 1.2);
+        padding: 22px;
+      }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-title);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .setting-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .setting-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .theme-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1px solid var(--hairline);
+      border-radius: calc(var(--radius) * 0.8);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+    .theme-chip.active {
+      border-color: var(--ink);
+      background: var(--surface-subtle);
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+    .theme-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      border: 1px solid rgba(128, 128, 128, 0.35);
+    }
+
+    .seg-row {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 6px;
+    }
+    .seg-btn {
+      padding: 8px 6px;
+      border: 1px solid var(--hairline);
+      border-radius: calc(var(--radius) * 0.8);
+      background: var(--bg);
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+    }
+    .seg-btn.active {
+      background: var(--ink);
+      color: var(--ink-text);
+      border-color: var(--ink);
+    }
+
+    .backup-row {
+      display: flex;
+      gap: 8px;
+    }
+    .backup-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border: 1px solid var(--hairline);
+      border-radius: calc(var(--radius) * 0.8);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+    }
+    .backup-btn:hover {
+      border-color: var(--text);
+    }
+    .backup-status {
+      font-size: 12px;
+      color: var(--accent);
+      min-height: 16px;
+    }
   </style>
 </head>
 <body>
   <main class="app">
+    <header class="topbar">
+      <span class="app-brand">목표 투두</span>
+      <button type="button" class="settings-trigger" id="openSettingsBtn" aria-label="설정 열기">⚙ 설정</button>
+    </header>
+
     <!-- TOP / LEFT: Pinned Goals (max 3, always visible) -->
     <section class="goals-section" aria-label="고정 목표">
       <div class="section-head">
@@ -614,6 +893,64 @@
     </div>
   </main>
 
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="settingsTitle">설정</h3>
+        <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">디자인 테마</span>
+        <div class="theme-grid" id="themeOptions">
+          <button type="button" class="theme-chip" data-theme-val="paper">
+            <span class="theme-swatch" style="background:#faf9f6;"></span>종이 노트
+          </button>
+          <button type="button" class="theme-chip" data-theme-val="olive">
+            <span class="theme-swatch" style="background:#171915;"></span>딥 다크 올리브
+          </button>
+          <button type="button" class="theme-chip" data-theme-val="monotone">
+            <span class="theme-swatch" style="background:#0a0a0a;"></span>모노톤 에디토리얼
+          </button>
+          <button type="button" class="theme-chip" data-theme-val="grid">
+            <span class="theme-swatch" style="background:#8b2635;"></span>모눈 종이 수첩
+          </button>
+          <button type="button" class="theme-chip" data-theme-val="retro">
+            <span class="theme-swatch" style="background:#d6d6d6;"></span>레트로 클래식 OS
+          </button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">완료한 할 일 처리</span>
+        <div class="seg-row" id="doneBehaviorOptions">
+          <button type="button" class="seg-btn" data-done-val="bottom">아래로 내리기</button>
+          <button type="button" class="seg-btn" data-done-val="hide">목록에서 숨기기</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">목표 D-day 표시</span>
+        <div class="seg-row" id="ddayModeOptions">
+          <button type="button" class="seg-btn" data-dday-val="dday">D-day</button>
+          <button type="button" class="seg-btn" data-dday-val="date">날짜</button>
+          <button type="button" class="seg-btn" data-dday-val="hide">숨김</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">데이터 백업 · 복원 (JSON)</span>
+        <div class="backup-row">
+          <button type="button" class="backup-btn" id="exportBackupBtn">내보내기</button>
+          <button type="button" class="backup-btn" id="importBackupBtn">불러오기</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+        </div>
+        <div class="backup-status" id="backupStatus"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const GOAL_PREFIX = "goal:";
@@ -621,8 +958,16 @@
       const HABIT_PREFIX = "habit:";
       const INIT_KEY = "goal_todo_initialized";
       const HABIT_INIT_KEY = "habits_initialized";
+      const SETTINGS_KEY = "app_settings";
       const MAX_GOALS = 3;
 
+      const DEFAULT_SETTINGS = {
+        theme: "paper",
+        doneBehavior: "bottom",
+        ddayMode: "dday"
+      };
+
+      let settings = { ...DEFAULT_SETTINGS };
       let goals = [];
       let todos = [];
       let habits = [];
@@ -670,7 +1015,6 @@
         const base = new Date();
         base.setHours(0, 0, 0, 0);
         let streak = 0;
-        // Start from today if checked, otherwise from yesterday
         const todayKey = toDateKey(base);
         let offset = history[todayKey] ? 0 : 1;
         while (true) {
@@ -685,6 +1029,29 @@
           }
         }
         return streak;
+      }
+
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(SETTINGS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            settings = { ...DEFAULT_SETTINGS, ...parsed };
+          }
+        } catch (_) {
+          settings = { ...DEFAULT_SETTINGS };
+        }
+        applyTheme(settings.theme);
+      }
+
+      function saveSettings() {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      }
+
+      function applyTheme(themeName) {
+        const valid = ["paper", "olive", "monotone", "grid", "retro"];
+        const t = valid.includes(themeName) ? themeName : "paper";
+        document.documentElement.setAttribute("data-theme", t);
       }
 
       function loadFromStorage() {
@@ -771,8 +1138,11 @@
         localStorage.removeItem(HABIT_PREFIX + id);
       }
 
-      function formatDday(deadline) {
-        if (!deadline) return "";
+      function formatGoalDeadline(deadline) {
+        if (!deadline || settings.ddayMode === "hide") return "";
+        if (settings.ddayMode === "date") {
+          return deadline.replace(/-/g, ".");
+        }
         const today = new Date();
         today.setHours(0, 0, 0, 0);
         const parts = deadline.split("-").map(Number);
@@ -831,7 +1201,7 @@
           });
           titleLine.appendChild(nameSpan);
 
-          const dday = formatDday(goal.deadline);
+          const dday = formatGoalDeadline(goal.deadline);
           if (dday) {
             const ddayEl = document.createElement("span");
             ddayEl.className = "dday-tag";
@@ -989,6 +1359,7 @@
           .filter((t) => {
             if (currentFilter === "active") return !t.done;
             if (currentFilter === "done") return !!t.done;
+            if (settings.doneBehavior === "hide" && t.done) return false;
             return true;
           });
 
@@ -1208,6 +1579,133 @@
         });
       }
 
+      function renderSettingsUI() {
+        document.querySelectorAll("[data-theme-val]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.themeVal === settings.theme);
+        });
+        document.querySelectorAll("[data-done-val]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.doneVal === settings.doneBehavior);
+        });
+        document.querySelectorAll("[data-dday-val]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.ddayVal === settings.ddayMode);
+        });
+      }
+
+      // Settings Modal Events
+      const modalEl = document.getElementById("settingsModal");
+      const statusEl = document.getElementById("backupStatus");
+
+      document.getElementById("openSettingsBtn").addEventListener("click", () => {
+        statusEl.textContent = "";
+        renderSettingsUI();
+        modalEl.classList.add("open");
+      });
+
+      document.getElementById("closeSettingsBtn").addEventListener("click", () => {
+        modalEl.classList.remove("open");
+      });
+
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) modalEl.classList.remove("open");
+      });
+
+      document.querySelectorAll("[data-theme-val]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          settings.theme = btn.dataset.themeVal;
+          saveSettings();
+          applyTheme(settings.theme);
+          renderSettingsUI();
+        });
+      });
+
+      document.querySelectorAll("[data-done-val]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          settings.doneBehavior = btn.dataset.doneVal;
+          saveSettings();
+          renderSettingsUI();
+          renderTodos();
+        });
+      });
+
+      document.querySelectorAll("[data-dday-val]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          settings.ddayMode = btn.dataset.ddayVal;
+          saveSettings();
+          renderSettingsUI();
+          renderGoals();
+        });
+      });
+
+      document.getElementById("exportBackupBtn").addEventListener("click", () => {
+        const payload = {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          settings,
+          goals,
+          todos,
+          habits
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `goal-todo-backup-${getTodayKey()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        statusEl.textContent = "백업 파일을 저장했어요.";
+      });
+
+      document.getElementById("importBackupBtn").addEventListener("click", () => {
+        document.getElementById("importFileInput").click();
+      });
+
+      document.getElementById("importFileInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result || "{}"));
+            if (!Array.isArray(data.goals) && !Array.isArray(data.todos) && !Array.isArray(data.habits)) {
+              statusEl.textContent = "올바른 백업 파일이 아니에요.";
+              return;
+            }
+            const toRemove = [];
+            for (let i = 0; i < localStorage.length; i++) {
+              const k = localStorage.key(i);
+              if (k && (k.startsWith(GOAL_PREFIX) || k.startsWith(TODO_PREFIX) || k.startsWith(HABIT_PREFIX))) {
+                toRemove.push(k);
+              }
+            }
+            toRemove.forEach((k) => localStorage.removeItem(k));
+
+            (data.goals || []).forEach((g) => g && g.id && saveGoal(g));
+            (data.todos || []).forEach((t) => t && t.id && saveTodo(t));
+            (data.habits || []).forEach((h) => h && h.id && saveHabit(h));
+            if (data.settings && typeof data.settings === "object") {
+              settings = { ...DEFAULT_SETTINGS, ...data.settings };
+              saveSettings();
+              applyTheme(settings.theme);
+            }
+            localStorage.setItem(INIT_KEY, "1");
+            localStorage.setItem(HABIT_INIT_KEY, "1");
+
+            loadFromStorage();
+            renderSettingsUI();
+            renderGoals();
+            renderTodos();
+            renderHabits();
+            statusEl.textContent = "백업을 복원했어요.";
+          } catch (_) {
+            statusEl.textContent = "파일을 읽지 못했어요.";
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
       // Goal Add Events
       document.getElementById("toggleAddGoalBtn").addEventListener("click", () => {
         if (goals.length >= MAX_GOALS) return;
@@ -1294,18 +1792,12 @@
         renderHabits();
       });
 
+      loadSettings();
       loadFromStorage();
       renderGoals();
       renderTodos();
       renderHabits();
     })();
-  </script>
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
   </script>
 </body>
 </html>
