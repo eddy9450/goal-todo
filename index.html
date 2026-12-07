@@ -23,7 +23,7 @@
       --ink-text: #faf9f6;
       --accent: #c85a32;
       --danger: #b83b3b;
-      --radius: 12px;
+      --radius: 10px;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -59,263 +59,292 @@
     }
 
     .app {
-      max-width: 880px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: calc(18px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom));
+      padding: calc(20px + env(safe-area-inset-top)) 20px calc(44px + env(safe-area-inset-bottom));
       display: grid;
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 28px;
     }
 
     @media (min-width: 760px) {
       .app {
-        padding: 40px 32px 56px;
-        grid-template-columns: 290px 1fr;
+        padding: 40px 32px 60px;
+        grid-template-columns: 300px 1fr;
         align-items: start;
         gap: 44px;
       }
-      .goal-column {
+      .goals-section {
         position: sticky;
         top: 36px;
       }
     }
 
-    /* Minimal Underline Goal Tabs */
-    .goal-tabs {
+    .main-column {
+      min-width: 0;
       display: flex;
-      align-items: center;
-      gap: 16px;
-      overflow-x: auto;
-      border-bottom: 1px solid var(--hairline);
-      margin-bottom: 20px;
-      scrollbar-width: none;
-    }
-    .goal-tabs::-webkit-scrollbar { display: none; }
-
-    .goal-pill {
-      flex: 0 0 auto;
-      border: none;
-      border-bottom: 2px solid transparent;
-      background: transparent;
-      color: var(--text-sub);
-      padding: 8px 2px 10px;
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: inherit;
-      margin-bottom: -1px;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-    .goal-pill.active {
-      color: var(--text);
-      font-weight: 700;
-      border-bottom-color: var(--text);
-    }
-    .goal-pill.add-pill {
-      color: var(--text-faint);
-      font-weight: 500;
-    }
-    .goal-pill.add-pill:hover {
-      color: var(--text);
+      flex-direction: column;
+      gap: 32px;
     }
 
-    /* Pinned Goal Block (flat, editorial, no heavy shadow) */
-    .goal-card {
-      padding: 2px 0 4px;
-    }
-
-    .goal-top-row {
+    /* Section Header */
+    .section-head {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 6px;
     }
 
-    .goal-meta-left {
+    .section-title-wrap {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 8px;
+      min-width: 0;
     }
 
-    .goal-kicker {
-      font-size: 11.5px;
+    .section-title {
+      margin: 0;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: -0.01em;
       color: var(--text-sub);
     }
 
-    .dday-badge {
+    .section-meta {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
       font-size: 11.5px;
-      font-weight: 600;
+      color: var(--text-faint);
       font-variant-numeric: tabular-nums;
-      color: var(--accent);
     }
 
-    .edit-link {
+    .head-action {
       border: none;
       background: transparent;
       color: var(--text-sub);
       font-size: 12.5px;
-      font-weight: 500;
-      padding: 2px 4px;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .edit-link:hover { color: var(--text); }
-
-    .goal-title {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.3;
-      margin: 0 0 6px;
-      word-break: keep-all;
-    }
-
-    .goal-note {
-      font-size: 13.5px;
-      color: var(--text-sub);
-      margin: 0 0 18px;
-      white-space: pre-wrap;
-    }
-
-    .progress-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      padding-top: 2px;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-sub);
-    }
-
-    .progress-pct {
-      color: var(--text);
       font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+    .head-action:hover {
+      color: var(--text);
     }
 
-    .progress-track {
-      height: 3px;
-      background: var(--hairline);
-      border-radius: 999px;
-      overflow: hidden;
+    /* Pinned Goals (max 3, always visible) */
+    .goal-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
 
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--ink);
-      border-radius: 999px;
-      transition: width 0.25s ease;
+    .goal-item {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--hairline);
     }
 
-    /* Inline Goal Editor */
-    .goal-editor {
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 8px;
-      padding: 14px;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius);
+    .goal-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
     }
-    .goal-editor.open { display: flex; }
 
-    .field-label {
+    .goal-num {
+      flex: 0 0 auto;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
       font-size: 11.5px;
       font-weight: 600;
-      color: var(--text-sub);
-      margin-bottom: 4px;
-      display: block;
+      color: var(--accent);
+      padding-top: 3px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .input, .textarea {
+    .goal-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .goal-title-line {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .goal-name {
+      font-size: 15.5px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      word-break: break-word;
+      cursor: pointer;
+    }
+
+    .dday-tag {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .goal-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex: 0 0 auto;
+    }
+
+    .icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-faint);
+      font-size: 12.5px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-family: inherit;
+    }
+    .icon-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+    .icon-btn.del:hover {
+      color: var(--danger);
+    }
+    .icon-btn.starred {
+      color: var(--accent);
+    }
+
+    .inline-confirm {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: var(--surface-subtle);
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+    .inline-confirm.open {
+      display: flex;
+    }
+    .inline-confirm-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .goal-edit-box {
+      margin-top: 8px;
+      padding: 10px;
+      background: var(--surface-subtle);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-input {
       width: 100%;
       border: 1px solid var(--hairline);
-      background: var(--bg);
+      background: var(--surface);
       color: var(--text);
-      border-radius: 8px;
-      padding: 9px 11px;
-      font-size: 14px;
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 13.5px;
       font-family: inherit;
       outline: none;
     }
-    .input:focus, .textarea:focus {
-      border-color: var(--ink);
-    }
-    .textarea {
-      resize: vertical;
-      min-height: 56px;
+    .field-input:focus {
+      border-color: var(--text);
     }
 
-    .editor-row {
+    .edit-row-btns {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      justify-content: flex-end;
-      margin-top: 2px;
     }
 
-    .btn {
+    .date-input {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .btn-sm {
       border: none;
-      border-radius: 8px;
-      padding: 8px 13px;
-      font-size: 13px;
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
     }
-    .btn-primary {
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-sub);
+    }
+    .btn-ink {
       background: var(--ink);
       color: var(--ink-text);
     }
-    .btn-ghost {
-      background: var(--surface-subtle);
-      color: var(--text-sub);
-    }
     .btn-danger {
-      background: transparent;
-      color: var(--danger);
-      padding-left: 4px;
+      background: var(--danger);
+      color: #ffffff;
     }
 
-    /* Todo Section */
-    .todo-panel {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius);
-      padding: 16px 18px 10px;
+    .goal-add-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      background: var(--surface-subtle);
+      border-radius: 8px;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .goal-add-box.open {
+      display: flex;
     }
 
+    /* Unified Add Form (Todos & Habits) */
     .add-form {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding-bottom: 12px;
+      gap: 8px;
+      padding: 8px 0;
       border-bottom: 1px solid var(--hairline);
     }
 
     .add-plus {
       color: var(--text-faint);
-      font-size: 18px;
-      font-weight: 400;
+      font-size: 17px;
       line-height: 1;
+      padding-left: 2px;
       user-select: none;
     }
 
     .add-input {
       flex: 1;
+      min-width: 0;
       border: none;
       background: transparent;
       color: var(--text);
-      padding: 4px 0;
+      padding: 6px 2px;
       font-size: 15px;
       font-family: inherit;
       outline: none;
@@ -326,116 +355,139 @@
 
     .add-btn {
       border: none;
+      border-radius: 8px;
       background: var(--surface-subtle);
       color: var(--text);
-      border-radius: 8px;
       padding: 6px 12px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
-      flex-shrink: 0;
+      flex: 0 0 auto;
     }
-    .add-btn:active { opacity: 0.75; }
+    .add-btn:hover {
+      background: var(--ink);
+      color: var(--ink-text);
+    }
 
+    /* Filter Toolbar */
     .toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 0 6px;
+      padding: 10px 0 4px;
     }
 
     .filters {
       display: flex;
-      gap: 12px;
+      gap: 14px;
     }
 
     .filter-btn {
       border: none;
       background: transparent;
-      color: var(--text-faint);
-      padding: 3px 0;
+      color: var(--text-sub);
+      padding: 4px 0;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
       font-family: inherit;
     }
     .filter-btn.active {
       color: var(--text);
+      font-weight: 700;
     }
 
     .clear-btn {
       border: none;
       background: transparent;
-      color: var(--text-faint);
+      color: var(--text-sub);
       font-size: 12px;
-      font-weight: 500;
       cursor: pointer;
-      padding: 3px 0;
+      padding: 4px 0;
       font-family: inherit;
     }
-    .clear-btn:hover { color: var(--danger); }
+    .clear-btn:hover {
+      color: var(--danger);
+    }
 
-    .todo-list {
+    /* Todo & Habit Lists */
+    .item-list {
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
-    .todo-item {
+    .list-row {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 0;
+      gap: 11px;
+      padding: 12px 2px;
       border-bottom: 1px solid var(--hairline);
-      transition: opacity 0.15s ease;
     }
-    .todo-item:last-child {
-      border-bottom: none;
+    .list-row.focus .row-text {
+      font-weight: 600;
     }
-    .todo-item.done {
-      opacity: 0.45;
+    .list-row.done .row-text {
+      color: var(--text-faint);
+      text-decoration: line-through;
     }
 
     .check-btn {
-      width: 19px;
-      height: 19px;
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       border: 1.5px solid var(--text-faint);
       background: transparent;
+      color: var(--ink-text);
       display: grid;
       place-items: center;
       cursor: pointer;
-      flex-shrink: 0;
       padding: 0;
-      color: var(--ink-text);
       font-size: 11px;
       font-weight: 700;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
-    .todo-item.focus:not(.done) .check-btn {
-      border-color: var(--accent);
+    .check-btn:hover {
+      border-color: var(--text);
     }
-    .todo-item.done .check-btn {
+    .list-row.done .check-btn {
       background: var(--ink);
       border-color: var(--ink);
     }
 
-    .todo-text {
+    /* Square-ish check for daily habits to subtly distinguish from one-off todos */
+    .habit-row .check-btn {
+      border-radius: 6px;
+    }
+    .habit-row.done .check-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .row-main {
       flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .row-text {
       font-size: 15px;
+      color: var(--text);
       word-break: break-word;
       cursor: pointer;
     }
-    .todo-item.done .todo-text {
-      text-decoration: line-through;
-    }
 
-    .todo-edit-input {
+    .inline-edit-input {
       flex: 1;
+      min-width: 0;
       border: none;
-      border-bottom: 1px solid var(--ink);
+      border-bottom: 1.5px solid var(--text);
       background: transparent;
       color: var(--text);
       padding: 2px 0;
@@ -444,165 +496,202 @@
       outline: none;
     }
 
-    .item-actions {
+    /* 7-day habit dots */
+    .habit-meta {
       display: flex;
       align-items: center;
-      gap: 2px;
-      flex-shrink: 0;
+      gap: 8px;
     }
 
-    .mini-icon {
-      border: none;
-      background: transparent;
-      color: var(--text-faint);
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      padding: 0;
+    .week-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
-    .mini-icon.starred { color: var(--accent); }
-    .mini-icon.del:hover { color: var(--danger); }
+
+    .day-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--hairline);
+    }
+    .day-dot.filled {
+      background: var(--accent);
+    }
+    .day-dot.today {
+      outline: 1px solid var(--text-faint);
+      outline-offset: 1px;
+    }
+
+    .streak-label {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+    }
 
     .empty-state {
+      padding: 26px 4px;
       text-align: center;
-      padding: 36px 12px;
       color: var(--text-faint);
       font-size: 13.5px;
     }
-
-    .confirm-bar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 10px;
-      border-radius: 8px;
-      background: var(--surface-subtle);
-      color: var(--danger);
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-    .confirm-bar.open { display: flex; }
   </style>
 </head>
 <body>
   <main class="app">
-    <section class="goal-column">
-      <div class="goal-tabs" id="goalTabs"></div>
-
-      <div class="goal-card">
-        <div class="goal-top-row">
-          <div class="goal-meta-left">
-            <span class="goal-kicker">목표</span>
-            <span class="dday-badge" id="ddayBadge" style="display:none;"></span>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;">
-            <button type="button" class="edit-link" id="editGoalBtn">수정</button>
-            <button type="button" class="edit-link" id="quickDeleteGoalBtn" style="color:var(--danger);">삭제</button>
-          </div>
+    <!-- TOP / LEFT: Pinned Goals (max 3, always visible) -->
+    <section class="goals-section" aria-label="고정 목표">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <h2 class="section-title">고정 목표</h2>
+          <span class="section-meta" id="goalCountMeta">0 / 3</span>
         </div>
+        <button type="button" class="head-action" id="toggleAddGoalBtn">+ 목표 추가</button>
+      </div>
 
-        <div class="confirm-bar" id="quickDeleteConfirm" style="margin-bottom:12px;">
-          <span>이 목표와 아래 할 일을 지울까요?</span>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-ghost" id="cancelQuickDeleteBtn" style="padding:4px 9px;font-size:12px;">아니오</button>
-            <button type="button" class="btn btn-danger" id="confirmQuickDeleteBtn" style="padding:4px 9px;font-size:12px;">지우기</button>
-          </div>
-        </div>
+      <ul class="goal-list" id="goalList"></ul>
 
-        <div id="goalDisplay">
-          <h1 class="goal-title" id="goalTitle"></h1>
-          <p class="goal-note" id="goalNote"></p>
-        </div>
-
-        <div class="goal-editor" id="goalEditor">
-          <div>
-            <label class="field-label" for="goalTitleInput">목표</label>
-            <input id="goalTitleInput" class="input" type="text" placeholder="이루고 싶은 목표를 적어주세요" />
+      <div class="goal-add-box" id="goalAddBox">
+        <input id="newGoalTitleInput" class="field-input" type="text" placeholder="목표 이름 (예: 주 3회 운동하기)" maxlength="60" />
+        <div class="edit-row-btns">
+          <input id="newGoalDeadlineInput" class="date-input" type="date" aria-label="마감일(선택)" />
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="btn-sm btn-ghost" id="cancelNewGoalBtn">취소</button>
+            <button type="button" class="btn-sm btn-ink" id="saveNewGoalBtn">저장</button>
           </div>
-          <div>
-            <label class="field-label" for="goalNoteInput">메모 (선택)</label>
-            <textarea id="goalNoteInput" class="textarea" placeholder="한 줄 메모"></textarea>
-          </div>
-          <div>
-            <label class="field-label" for="goalDeadlineInput">목표 날짜 (선택)</label>
-            <input id="goalDeadlineInput" class="input" type="date" />
-          </div>
-          <div class="editor-row">
-            <button type="button" class="btn btn-danger" id="deleteGoalBtn" style="margin-right:auto;display:none;">삭제</button>
-            <button type="button" class="btn btn-ghost" id="cancelGoalBtn">취소</button>
-            <button type="button" class="btn btn-primary" id="saveGoalBtn">저장</button>
-          </div>
-          <div class="confirm-bar" id="deleteGoalConfirm">
-            <span>이 목표를 지울까요?</span>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="btn btn-ghost" id="cancelDeleteGoalBtn" style="padding:4px 9px;font-size:12px;">아니오</button>
-              <button type="button" class="btn btn-danger" id="confirmDeleteGoalBtn" style="padding:4px 9px;font-size:12px;">지우기</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="progress-wrap" id="progressWrap">
-          <div class="progress-meta">
-            <span id="progressCount">0 / 0</span>
-            <span class="progress-pct" id="progressPct">0%</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-        </div>
-
-        <div id="noGoalState" style="display:none;padding:12px 0;">
-          <p style="margin:0 0 12px;color:var(--text-sub);font-size:14px;">아직 목표가 없어요. 새 목표를 만들어 보세요.</p>
-          <button type="button" class="btn btn-primary" id="createFirstGoalBtn">+ 새 목표 만들기</button>
         </div>
       </div>
     </section>
 
-    <section class="todo-panel">
-      <form class="add-form" id="addForm">
-        <span class="add-plus">+</span>
-        <input id="todoInput" class="add-input" type="text" placeholder="할 일 추가" autocomplete="off" />
-        <button type="submit" class="add-btn">추가</button>
-      </form>
-
-      <div class="toolbar">
-        <div class="filters">
-          <button type="button" class="filter-btn active" data-filter="all">전체</button>
-          <button type="button" class="filter-btn" data-filter="active">할 일</button>
-          <button type="button" class="filter-btn" data-filter="done">완료</button>
+    <!-- RIGHT / BELOW: Todos & Habit Checklist -->
+    <div class="main-column">
+      <!-- Todos -->
+      <section class="todos-section" aria-label="할 일">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <h2 class="section-title">할 일</h2>
+            <span class="section-meta" id="todoCountMeta">0 / 0</span>
+          </div>
         </div>
-        <button type="button" class="clear-btn" id="clearDoneBtn" style="display:none;">완료 비우기</button>
-      </div>
 
-      <ul class="todo-list" id="todoList"></ul>
-    </section>
+        <form class="add-form" id="addTodoForm">
+          <span class="add-plus">+</span>
+          <input id="todoInput" class="add-input" type="text" placeholder="할 일 추가" autocomplete="off" />
+          <button type="submit" class="add-btn">추가</button>
+        </form>
+
+        <div class="toolbar">
+          <div class="filters">
+            <button type="button" class="filter-btn active" data-filter="all">전체</button>
+            <button type="button" class="filter-btn" data-filter="active">할 일</button>
+            <button type="button" class="filter-btn" data-filter="done">완료</button>
+          </div>
+          <button type="button" class="clear-btn" id="clearDoneBtn" style="display:none;">완료 비우기</button>
+        </div>
+
+        <ul class="item-list" id="todoList"></ul>
+      </section>
+
+      <!-- Habit / Routine Checklist -->
+      <section class="habits-section" aria-label="습관 루틴">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <h2 class="section-title">습관 · 루틴</h2>
+            <span class="section-meta" id="habitDateMeta"></span>
+          </div>
+          <span class="section-meta" id="habitCountMeta">0 / 0</span>
+        </div>
+
+        <form class="add-form" id="addHabitForm">
+          <span class="add-plus">+</span>
+          <input id="habitInput" class="add-input" type="text" placeholder="매일 지킬 루틴 추가" autocomplete="off" />
+          <button type="submit" class="add-btn">추가</button>
+        </form>
+
+        <ul class="item-list" id="habitList"></ul>
+      </section>
+    </div>
   </main>
 
   <script>
     (function () {
       const GOAL_PREFIX = "goal:";
       const TODO_PREFIX = "todo:";
-      const ACTIVE_KEY = "active_goal_id";
+      const HABIT_PREFIX = "habit:";
       const INIT_KEY = "goal_todo_initialized";
+      const HABIT_INIT_KEY = "habits_initialized";
+      const MAX_GOALS = 3;
 
       let goals = [];
       let todos = [];
-      let activeGoalId = null;
+      let habits = [];
       let currentFilter = "all";
+      let editingGoalId = null;
+      let confirmingDeleteGoalId = null;
       let editingTodoId = null;
+      let editingHabitId = null;
 
       function uid(prefix) {
         return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       }
 
+      function toDateKey(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, "0");
+        const d = String(date.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function getTodayKey() {
+        return toDateKey(new Date());
+      }
+
+      function formatTodayLabel() {
+        const d = new Date();
+        const days = ["일", "월", "화", "수", "목", "금", "토"];
+        return `${d.getMonth() + 1}.${d.getDate()} ${days[d.getDay()]}`;
+      }
+
+      function getLast7DaysKeys() {
+        const keys = [];
+        const base = new Date();
+        base.setHours(0, 0, 0, 0);
+        for (let i = 6; i >= 0; i--) {
+          const dt = new Date(base);
+          dt.setDate(base.getDate() - i);
+          keys.push(toDateKey(dt));
+        }
+        return keys;
+      }
+
+      function calcStreak(history) {
+        if (!history) return 0;
+        const base = new Date();
+        base.setHours(0, 0, 0, 0);
+        let streak = 0;
+        // Start from today if checked, otherwise from yesterday
+        const todayKey = toDateKey(base);
+        let offset = history[todayKey] ? 0 : 1;
+        while (true) {
+          const dt = new Date(base);
+          dt.setDate(base.getDate() - offset);
+          const k = toDateKey(dt);
+          if (history[k]) {
+            streak++;
+            offset++;
+          } else {
+            break;
+          }
+        }
+        return streak;
+      }
+
       function loadFromStorage() {
         goals = [];
         todos = [];
+        habits = [];
+
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
           if (!k) continue;
@@ -613,66 +702,73 @@
             } else if (k.startsWith(TODO_PREFIX)) {
               const t = JSON.parse(localStorage.getItem(k));
               if (t && t.id) todos.push(t);
+            } else if (k.startsWith(HABIT_PREFIX)) {
+              const h = JSON.parse(localStorage.getItem(k));
+              if (h && h.id) habits.push(h);
             }
           } catch (_) {}
         }
 
         if (goals.length === 0 && !localStorage.getItem(INIT_KEY)) {
-          seedInitialData();
+          seedInitialGoalsAndTodos();
+        }
+        if (habits.length === 0 && !localStorage.getItem(HABIT_INIT_KEY)) {
+          seedInitialHabits();
         }
 
         goals.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-        todos.sort((a, b) => {
-          if (!!a.done !== !!b.done) return a.done ? 1 : -1;
-          if (!!a.focus !== !!b.focus) return a.focus ? -1 : 1;
-          return (a.createdAt || 0) - (b.createdAt || 0);
-        });
-
-        const savedActive = sessionStorage.getItem(ACTIVE_KEY);
-        if (savedActive && goals.some((g) => g.id === savedActive)) {
-          activeGoalId = savedActive;
-        } else if (goals.length > 0) {
-          activeGoalId = goals[0].id;
-        }
+        habits.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
       }
 
-      function seedInitialData() {
+      function seedInitialGoalsAndTodos() {
         const now = Date.now();
         const g1 = {
           id: "g_dec2026",
           title: "2026년 12월 깔끔하게 마무리하기",
-          note: "올해 안에 꼭 챙겨야 할 것들부터 하나씩 끝내기",
           deadline: "2026-12-31",
           createdAt: now
         };
         const starterTodos = [
-          { id: "t_1", goalId: g1.id, text: "올해 국가건강검진 병원 알아보고 예약하기", done: false, focus: true, createdAt: now + 1 },
-          { id: "t_2", goalId: g1.id, text: "건강보험 연 1회 스케일링 받기", done: false, focus: false, createdAt: now + 2 },
-          { id: "t_3", goalId: g1.id, text: "연말정산 미리보기 확인하기", done: false, focus: false, createdAt: now + 3 }
+          { id: "t_1", text: "올해 국가건강검진 병원 알아보고 예약하기", done: false, focus: true, createdAt: now + 1 },
+          { id: "t_2", text: "건강보험 연 1회 스케일링 받기", done: false, focus: false, createdAt: now + 2 },
+          { id: "t_3", text: "연말정산 미리보기 확인하기", done: false, focus: false, createdAt: now + 3 }
         ];
         localStorage.setItem(GOAL_PREFIX + g1.id, JSON.stringify(g1));
-        starterTodos.forEach((t) => {
-          localStorage.setItem(TODO_PREFIX + t.id, JSON.stringify(t));
-        });
+        starterTodos.forEach((t) => localStorage.setItem(TODO_PREFIX + t.id, JSON.stringify(t)));
         localStorage.setItem(INIT_KEY, "1");
         goals = [g1];
         todos = starterTodos;
       }
 
+      function seedInitialHabits() {
+        const now = Date.now();
+        const starterHabits = [
+          { id: "h_1", text: "아침 물 한 잔 마시기", history: {}, createdAt: now + 1 },
+          { id: "h_2", text: "스트레칭 10분", history: {}, createdAt: now + 2 },
+          { id: "h_3", text: "하루 1개 이상 할 일 끝내기", history: {}, createdAt: now + 3 }
+        ];
+        starterHabits.forEach((h) => localStorage.setItem(HABIT_PREFIX + h.id, JSON.stringify(h)));
+        localStorage.setItem(HABIT_INIT_KEY, "1");
+        habits = starterHabits;
+      }
+
       function saveGoal(goal) {
         localStorage.setItem(GOAL_PREFIX + goal.id, JSON.stringify(goal));
       }
-
+      function removeGoal(id) {
+        localStorage.removeItem(GOAL_PREFIX + id);
+      }
       function saveTodo(todo) {
         localStorage.setItem(TODO_PREFIX + todo.id, JSON.stringify(todo));
       }
-
-      function removeTodoFromStorage(id) {
+      function removeTodo(id) {
         localStorage.removeItem(TODO_PREFIX + id);
       }
-
-      function removeGoalFromStorage(id) {
-        localStorage.removeItem(GOAL_PREFIX + id);
+      function saveHabit(habit) {
+        localStorage.setItem(HABIT_PREFIX + habit.id, JSON.stringify(habit));
+      }
+      function removeHabit(id) {
+        localStorage.removeItem(HABIT_PREFIX + id);
       }
 
       function formatDday(deadline) {
@@ -688,100 +784,194 @@
         return "D+" + Math.abs(diff);
       }
 
-      function getActiveGoal() {
-        return goals.find((g) => g.id === activeGoalId) || goals[0];
-      }
+      function renderGoals() {
+        const goalListEl = document.getElementById("goalList");
+        const countMeta = document.getElementById("goalCountMeta");
+        const addBtn = document.getElementById("toggleAddGoalBtn");
+        const addBox = document.getElementById("goalAddBox");
 
-      function render() {
-        const tabsEl = document.getElementById("goalTabs");
-        tabsEl.innerHTML = "";
-        goals.forEach((g) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "goal-pill" + (g.id === activeGoalId ? " active" : "");
-          btn.textContent = g.title.length > 14 ? g.title.slice(0, 14) + "…" : g.title;
-          btn.addEventListener("click", () => {
-            activeGoalId = g.id;
-            closeGoalEditor();
-            document.getElementById("quickDeleteConfirm").classList.remove("open");
-            render();
-          });
-          tabsEl.appendChild(btn);
-        });
+        countMeta.textContent = `${goals.length} / ${MAX_GOALS}`;
+        addBtn.style.display = goals.length >= MAX_GOALS ? "none" : "inline-block";
+        if (goals.length >= MAX_GOALS) addBox.classList.remove("open");
 
-        const addGoalBtn = document.createElement("button");
-        addGoalBtn.type = "button";
-        addGoalBtn.className = "goal-pill add-pill";
-        addGoalBtn.textContent = "+ 새 목표";
-        addGoalBtn.addEventListener("click", () => {
-          const newGoal = {
-            id: uid("g_"),
-            title: "새 목표",
-            note: "",
-            deadline: "",
-            createdAt: Date.now()
-          };
-          localStorage.setItem(INIT_KEY, "1");
-          goals.push(newGoal);
-          saveGoal(newGoal);
-          activeGoalId = newGoal.id;
-          render();
-          openGoalEditor();
-          document.getElementById("goalTitleInput").select();
-        });
-        tabsEl.appendChild(addGoalBtn);
-
-        const goal = getActiveGoal();
-        const hasGoal = !!goal;
-        document.getElementById("editGoalBtn").style.display = hasGoal ? "inline-block" : "none";
-        document.getElementById("quickDeleteGoalBtn").style.display = hasGoal ? "inline-block" : "none";
-        document.getElementById("noGoalState").style.display = hasGoal ? "none" : "block";
-        document.getElementById("todoInput").disabled = !hasGoal;
-        document.querySelector(".add-btn").disabled = !hasGoal;
-
-        if (!goal) {
-          activeGoalId = null;
-          document.getElementById("goalDisplay").style.display = "none";
-          document.getElementById("progressWrap").style.display = "none";
-          document.getElementById("ddayBadge").style.display = "none";
-          document.getElementById("clearDoneBtn").style.display = "none";
-          document.getElementById("todoList").innerHTML = '<li class="empty-state">목표를 먼저 만들어 주세요.</li>';
+        goalListEl.innerHTML = "";
+        if (goals.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "empty-state";
+          empty.textContent = "상단에 고정할 핵심 목표를 최대 3개까지 적어보세요.";
+          goalListEl.appendChild(empty);
           return;
         }
 
-        document.getElementById("goalDisplay").style.display = document.getElementById("goalEditor").classList.contains("open") ? "none" : "block";
-        document.getElementById("progressWrap").style.display = document.getElementById("goalEditor").classList.contains("open") ? "none" : "flex";
-        activeGoalId = goal.id;
-        sessionStorage.setItem(ACTIVE_KEY, activeGoalId);
+        goals.forEach((goal, idx) => {
+          const li = document.createElement("li");
+          li.className = "goal-item";
 
-        document.getElementById("goalTitle").textContent = goal.title;
-        const noteEl = document.getElementById("goalNote");
-        if (goal.note && goal.note.trim()) {
-          noteEl.textContent = goal.note;
-          noteEl.style.display = "block";
-        } else {
-          noteEl.style.display = "none";
-        }
+          const row = document.createElement("div");
+          row.className = "goal-row";
 
-        const ddayEl = document.getElementById("ddayBadge");
-        const ddayText = formatDday(goal.deadline);
-        if (ddayText) {
-          ddayEl.textContent = ddayText;
-          ddayEl.style.display = "inline-block";
-        } else {
-          ddayEl.style.display = "none";
-        }
+          const num = document.createElement("span");
+          num.className = "goal-num";
+          num.textContent = String(idx + 1).padStart(2, "0");
+          row.appendChild(num);
 
-        const goalTodos = todos.filter((t) => t.goalId === activeGoalId);
-        const doneCount = goalTodos.filter((t) => t.done).length;
-        const totalCount = goalTodos.length;
-        const pct = totalCount === 0 ? 0 : Math.round((doneCount / totalCount) * 100);
-        document.getElementById("progressCount").textContent = `${doneCount} / ${totalCount}`;
-        document.getElementById("progressPct").textContent = `${pct}%`;
-        document.getElementById("progressFill").style.width = `${pct}%`;
+          const body = document.createElement("div");
+          body.className = "goal-body";
 
-        const clearDoneBtn = document.getElementById("clearDoneBtn");
-        clearDoneBtn.style.display = doneCount > 0 ? "inline-block" : "none";
+          const titleLine = document.createElement("div");
+          titleLine.className = "goal-title-line";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "goal-name";
+          nameSpan.textContent = goal.title;
+          nameSpan.addEventListener("click", () => {
+            editingGoalId = editingGoalId === goal.id ? null : goal.id;
+            confirmingDeleteGoalId = null;
+            renderGoals();
+          });
+          titleLine.appendChild(nameSpan);
+
+          const dday = formatDday(goal.deadline);
+          if (dday) {
+            const ddayEl = document.createElement("span");
+            ddayEl.className = "dday-tag";
+            ddayEl.textContent = dday;
+            titleLine.appendChild(ddayEl);
+          }
+
+          body.appendChild(titleLine);
+          row.appendChild(body);
+
+          const actions = document.createElement("div");
+          actions.className = "goal-actions";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "icon-btn";
+          editBtn.title = "수정";
+          editBtn.textContent = "✎";
+          editBtn.addEventListener("click", () => {
+            editingGoalId = editingGoalId === goal.id ? null : goal.id;
+            confirmingDeleteGoalId = null;
+            renderGoals();
+          });
+          actions.appendChild(editBtn);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "icon-btn del";
+          delBtn.title = "삭제";
+          delBtn.textContent = "✕";
+          delBtn.addEventListener("click", () => {
+            confirmingDeleteGoalId = confirmingDeleteGoalId === goal.id ? null : goal.id;
+            editingGoalId = null;
+            renderGoals();
+          });
+          actions.appendChild(delBtn);
+
+          row.appendChild(actions);
+          li.appendChild(row);
+
+          if (editingGoalId === goal.id) {
+            const editBox = document.createElement("div");
+            editBox.className = "goal-edit-box";
+
+            const titleInput = document.createElement("input");
+            titleInput.type = "text";
+            titleInput.className = "field-input";
+            titleInput.value = goal.title;
+            titleInput.maxLength = 60;
+            editBox.appendChild(titleInput);
+
+            const btnsRow = document.createElement("div");
+            btnsRow.className = "edit-row-btns";
+
+            const dateInput = document.createElement("input");
+            dateInput.type = "date";
+            dateInput.className = "date-input";
+            dateInput.value = goal.deadline || "";
+            btnsRow.appendChild(dateInput);
+
+            const btnGroup = document.createElement("div");
+            btnGroup.style.display = "flex";
+            btnGroup.style.gap = "4px";
+
+            const cancelBtn = document.createElement("button");
+            cancelBtn.type = "button";
+            cancelBtn.className = "btn-sm btn-ghost";
+            cancelBtn.textContent = "취소";
+            cancelBtn.addEventListener("click", () => {
+              editingGoalId = null;
+              renderGoals();
+            });
+            btnGroup.appendChild(cancelBtn);
+
+            const saveBtn = document.createElement("button");
+            saveBtn.type = "button";
+            saveBtn.className = "btn-sm btn-ink";
+            saveBtn.textContent = "저장";
+            saveBtn.addEventListener("click", () => {
+              const v = titleInput.value.trim();
+              if (!v) return;
+              goal.title = v;
+              goal.deadline = dateInput.value;
+              saveGoal(goal);
+              editingGoalId = null;
+              renderGoals();
+            });
+            btnGroup.appendChild(saveBtn);
+
+            btnsRow.appendChild(btnGroup);
+            editBox.appendChild(btnsRow);
+            li.appendChild(editBox);
+          }
+
+          if (confirmingDeleteGoalId === goal.id) {
+            const conf = document.createElement("div");
+            conf.className = "inline-confirm open";
+            const msg = document.createElement("span");
+            msg.textContent = "이 목표를 지울까요?";
+            conf.appendChild(msg);
+
+            const confBtns = document.createElement("div");
+            confBtns.className = "inline-confirm-btns";
+
+            const cBtn = document.createElement("button");
+            cBtn.type = "button";
+            cBtn.className = "btn-sm btn-ghost";
+            cBtn.textContent = "취소";
+            cBtn.addEventListener("click", () => {
+              confirmingDeleteGoalId = null;
+              renderGoals();
+            });
+            confBtns.appendChild(cBtn);
+
+            const dBtn = document.createElement("button");
+            dBtn.type = "button";
+            dBtn.className = "btn-sm btn-danger";
+            dBtn.textContent = "삭제";
+            dBtn.addEventListener("click", () => {
+              localStorage.setItem(INIT_KEY, "1");
+              goals = goals.filter((g) => g.id !== goal.id);
+              removeGoal(goal.id);
+              confirmingDeleteGoalId = null;
+              renderGoals();
+            });
+            confBtns.appendChild(dBtn);
+
+            conf.appendChild(confBtns);
+            li.appendChild(conf);
+          }
+
+          goalListEl.appendChild(li);
+        });
+      }
+
+      function renderTodos() {
+        const doneCount = todos.filter((t) => t.done).length;
+        const totalCount = todos.length;
+        document.getElementById("todoCountMeta").textContent = `${doneCount} / ${totalCount}`;
+        document.getElementById("clearDoneBtn").style.display = doneCount > 0 ? "inline-block" : "none";
 
         document.querySelectorAll(".filter-btn").forEach((btn) => {
           btn.classList.toggle("active", btn.dataset.filter === currentFilter);
@@ -789,7 +979,7 @@
 
         const listEl = document.getElementById("todoList");
         listEl.innerHTML = "";
-        const visible = goalTodos
+        const visible = todos
           .slice()
           .sort((a, b) => {
             if (!!a.done !== !!b.done) return a.done ? 1 : -1;
@@ -806,16 +996,14 @@
           const empty = document.createElement("li");
           empty.className = "empty-state";
           empty.textContent =
-            currentFilter === "done"
-              ? "완료한 항목이 아직 없어요."
-              : "할 일을 적어보세요.";
+            currentFilter === "done" ? "완료한 항목이 아직 없어요." : "할 일을 적어보세요.";
           listEl.appendChild(empty);
           return;
         }
 
         visible.forEach((todo) => {
           const li = document.createElement("li");
-          li.className = "todo-item" + (todo.done ? " done" : "") + (todo.focus && !todo.done ? " focus" : "");
+          li.className = "list-row" + (todo.done ? " done" : "") + (todo.focus && !todo.done ? " focus" : "");
 
           const checkBtn = document.createElement("button");
           checkBtn.type = "button";
@@ -825,14 +1013,14 @@
           checkBtn.addEventListener("click", () => {
             todo.done = !todo.done;
             saveTodo(todo);
-            render();
+            renderTodos();
           });
           li.appendChild(checkBtn);
 
           if (editingTodoId === todo.id) {
             const editInput = document.createElement("input");
             editInput.type = "text";
-            editInput.className = "todo-edit-input";
+            editInput.className = "inline-edit-input";
             editInput.value = todo.text;
             const commit = () => {
               const v = editInput.value.trim();
@@ -841,13 +1029,13 @@
                 saveTodo(todo);
               }
               editingTodoId = null;
-              render();
+              renderTodos();
             };
             editInput.addEventListener("keydown", (e) => {
               if (e.key === "Enter") commit();
               if (e.key === "Escape") {
                 editingTodoId = null;
-                render();
+                renderTodos();
               }
             });
             editInput.addEventListener("blur", commit);
@@ -855,39 +1043,41 @@
             setTimeout(() => editInput.focus(), 0);
           } else {
             const span = document.createElement("span");
-            span.className = "todo-text";
+            span.className = "row-text";
+            span.style.flex = "1";
             span.textContent = todo.text;
             span.addEventListener("click", () => {
               editingTodoId = todo.id;
-              render();
+              renderTodos();
             });
             li.appendChild(span);
           }
 
           const actions = document.createElement("div");
-          actions.className = "item-actions";
+          actions.style.display = "flex";
+          actions.style.gap = "2px";
 
           const starBtn = document.createElement("button");
           starBtn.type = "button";
-          starBtn.className = "mini-icon" + (todo.focus ? " starred" : "");
+          starBtn.className = "icon-btn" + (todo.focus ? " starred" : "");
           starBtn.title = "중요 표시";
           starBtn.textContent = todo.focus ? "★" : "☆";
           starBtn.addEventListener("click", () => {
             todo.focus = !todo.focus;
             saveTodo(todo);
-            render();
+            renderTodos();
           });
           actions.appendChild(starBtn);
 
           const delBtn = document.createElement("button");
           delBtn.type = "button";
-          delBtn.className = "mini-icon del";
+          delBtn.className = "icon-btn del";
           delBtn.title = "삭제";
           delBtn.textContent = "✕";
           delBtn.addEventListener("click", () => {
             todos = todos.filter((t) => t.id !== todo.id);
-            removeTodoFromStorage(todo.id);
-            render();
+            removeTodo(todo.id);
+            renderTodos();
           });
           actions.appendChild(delBtn);
 
@@ -896,106 +1086,170 @@
         });
       }
 
-      function openGoalEditor() {
-        const goal = getActiveGoal();
-        if (!goal) return;
-        document.getElementById("goalTitleInput").value = goal.title;
-        document.getElementById("goalNoteInput").value = goal.note || "";
-        document.getElementById("goalDeadlineInput").value = goal.deadline || "";
-        document.getElementById("deleteGoalBtn").style.display = "inline-block";
-        document.getElementById("deleteGoalConfirm").classList.remove("open");
-        document.getElementById("goalDisplay").style.display = "none";
-        document.getElementById("progressWrap").style.display = "none";
-        document.getElementById("goalEditor").classList.add("open");
+      function renderHabits() {
+        const todayKey = getTodayKey();
+        const weekKeys = getLast7DaysKeys();
+        document.getElementById("habitDateMeta").textContent = formatTodayLabel();
+
+        const doneTodayCount = habits.filter((h) => h.history && h.history[todayKey]).length;
+        document.getElementById("habitCountMeta").textContent = `${doneTodayCount} / ${habits.length}`;
+
+        const listEl = document.getElementById("habitList");
+        listEl.innerHTML = "";
+
+        if (habits.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "empty-state";
+          empty.textContent = "매일 반복할 습관이나 루틴을 추가해 보세요.";
+          listEl.appendChild(empty);
+          return;
+        }
+
+        habits.forEach((habit) => {
+          const isDoneToday = !!(habit.history && habit.history[todayKey]);
+          const streak = calcStreak(habit.history);
+
+          const li = document.createElement("li");
+          li.className = "list-row habit-row" + (isDoneToday ? " done" : "");
+
+          const checkBtn = document.createElement("button");
+          checkBtn.type = "button";
+          checkBtn.className = "check-btn";
+          checkBtn.setAttribute("aria-label", "오늘 루틴 완료 토글");
+          checkBtn.textContent = isDoneToday ? "✓" : "";
+          checkBtn.addEventListener("click", () => {
+            if (!habit.history) habit.history = {};
+            if (habit.history[todayKey]) {
+              delete habit.history[todayKey];
+            } else {
+              habit.history[todayKey] = true;
+            }
+            saveHabit(habit);
+            renderHabits();
+          });
+          li.appendChild(checkBtn);
+
+          if (editingHabitId === habit.id) {
+            const editInput = document.createElement("input");
+            editInput.type = "text";
+            editInput.className = "inline-edit-input";
+            editInput.value = habit.text;
+            const commit = () => {
+              const v = editInput.value.trim();
+              if (v) {
+                habit.text = v;
+                saveHabit(habit);
+              }
+              editingHabitId = null;
+              renderHabits();
+            };
+            editInput.addEventListener("keydown", (e) => {
+              if (e.key === "Enter") commit();
+              if (e.key === "Escape") {
+                editingHabitId = null;
+                renderHabits();
+              }
+            });
+            editInput.addEventListener("blur", commit);
+            li.appendChild(editInput);
+            setTimeout(() => editInput.focus(), 0);
+          } else {
+            const main = document.createElement("div");
+            main.className = "row-main";
+
+            const span = document.createElement("span");
+            span.className = "row-text";
+            span.textContent = habit.text;
+            span.addEventListener("click", () => {
+              editingHabitId = habit.id;
+              renderHabits();
+            });
+            main.appendChild(span);
+
+            const meta = document.createElement("div");
+            meta.className = "habit-meta";
+
+            const dots = document.createElement("div");
+            dots.className = "week-dots";
+            dots.title = "최근 7일 기록";
+            weekKeys.forEach((k) => {
+              const dot = document.createElement("span");
+              const filled = !!(habit.history && habit.history[k]);
+              dot.className = "day-dot" + (filled ? " filled" : "") + (k === todayKey ? " today" : "");
+              dots.appendChild(dot);
+            });
+            meta.appendChild(dots);
+
+            if (streak >= 1) {
+              const streakEl = document.createElement("span");
+              streakEl.className = "streak-label";
+              streakEl.textContent = `${streak}일 연속`;
+              meta.appendChild(streakEl);
+            }
+
+            main.appendChild(meta);
+            li.appendChild(main);
+          }
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "icon-btn del";
+          delBtn.title = "삭제";
+          delBtn.textContent = "✕";
+          delBtn.addEventListener("click", () => {
+            localStorage.setItem(HABIT_INIT_KEY, "1");
+            habits = habits.filter((h) => h.id !== habit.id);
+            removeHabit(habit.id);
+            renderHabits();
+          });
+          li.appendChild(delBtn);
+
+          listEl.appendChild(li);
+        });
       }
 
-      function closeGoalEditor() {
-        document.getElementById("goalEditor").classList.remove("open");
-        document.getElementById("deleteGoalConfirm").classList.remove("open");
-        document.getElementById("goalDisplay").style.display = "block";
-        document.getElementById("progressWrap").style.display = "flex";
-      }
-
-      document.getElementById("editGoalBtn").addEventListener("click", () => {
-        const isOpen = document.getElementById("goalEditor").classList.contains("open");
-        if (isOpen) closeGoalEditor();
-        else openGoalEditor();
+      // Goal Add Events
+      document.getElementById("toggleAddGoalBtn").addEventListener("click", () => {
+        if (goals.length >= MAX_GOALS) return;
+        const box = document.getElementById("goalAddBox");
+        box.classList.toggle("open");
+        if (box.classList.contains("open")) {
+          document.getElementById("newGoalTitleInput").value = "";
+          document.getElementById("newGoalDeadlineInput").value = "";
+          document.getElementById("newGoalTitleInput").focus();
+        }
       });
 
-      document.getElementById("cancelGoalBtn").addEventListener("click", closeGoalEditor);
+      document.getElementById("cancelNewGoalBtn").addEventListener("click", () => {
+        document.getElementById("goalAddBox").classList.remove("open");
+      });
 
-      document.getElementById("saveGoalBtn").addEventListener("click", () => {
-        const goal = getActiveGoal();
-        if (!goal) return;
-        const title = document.getElementById("goalTitleInput").value.trim();
+      document.getElementById("saveNewGoalBtn").addEventListener("click", () => {
+        if (goals.length >= MAX_GOALS) return;
+        const title = document.getElementById("newGoalTitleInput").value.trim();
         if (!title) return;
-        goal.title = title;
-        goal.note = document.getElementById("goalNoteInput").value.trim();
-        goal.deadline = document.getElementById("goalDeadlineInput").value;
-        saveGoal(goal);
-        closeGoalEditor();
-        render();
-      });
-
-      document.getElementById("deleteGoalBtn").addEventListener("click", () => {
-        document.getElementById("deleteGoalConfirm").classList.add("open");
-      });
-
-      document.getElementById("cancelDeleteGoalBtn").addEventListener("click", () => {
-        document.getElementById("deleteGoalConfirm").classList.remove("open");
-      });
-
-      function deleteActiveGoal() {
-        const delId = activeGoalId;
-        if (!delId) return;
-        localStorage.setItem(INIT_KEY, "1");
-        todos.filter((t) => t.goalId === delId).forEach((t) => removeTodoFromStorage(t.id));
-        todos = todos.filter((t) => t.goalId !== delId);
-        goals = goals.filter((g) => g.id !== delId);
-        removeGoalFromStorage(delId);
-        activeGoalId = goals.length > 0 ? goals[0].id : null;
-        document.getElementById("quickDeleteConfirm").classList.remove("open");
-        closeGoalEditor();
-        render();
-      }
-
-      document.getElementById("confirmDeleteGoalBtn").addEventListener("click", deleteActiveGoal);
-
-      document.getElementById("quickDeleteGoalBtn").addEventListener("click", () => {
-        document.getElementById("quickDeleteConfirm").classList.toggle("open");
-      });
-
-      document.getElementById("cancelQuickDeleteBtn").addEventListener("click", () => {
-        document.getElementById("quickDeleteConfirm").classList.remove("open");
-      });
-
-      document.getElementById("confirmQuickDeleteBtn").addEventListener("click", deleteActiveGoal);
-
-      document.getElementById("createFirstGoalBtn").addEventListener("click", () => {
+        const deadline = document.getElementById("newGoalDeadlineInput").value;
         const newGoal = {
           id: uid("g_"),
-          title: "새 목표",
-          note: "",
-          deadline: "",
+          title,
+          deadline,
           createdAt: Date.now()
         };
         localStorage.setItem(INIT_KEY, "1");
         goals.push(newGoal);
         saveGoal(newGoal);
-        activeGoalId = newGoal.id;
-        render();
-        openGoalEditor();
-        document.getElementById("goalTitleInput").select();
+        document.getElementById("goalAddBox").classList.remove("open");
+        renderGoals();
       });
 
-      document.getElementById("addForm").addEventListener("submit", (e) => {
+      // Todo Events
+      document.getElementById("addTodoForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const input = document.getElementById("todoInput");
         const text = input.value.trim();
-        if (!text || !activeGoalId) return;
+        if (!text) return;
         const todo = {
           id: uid("t_"),
-          goalId: activeGoalId,
           text,
           done: false,
           focus: false,
@@ -1005,28 +1259,47 @@
         saveTodo(todo);
         input.value = "";
         if (currentFilter === "done") currentFilter = "all";
-        render();
+        renderTodos();
       });
 
       document.querySelectorAll(".filter-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           currentFilter = btn.dataset.filter;
-          render();
+          renderTodos();
         });
       });
 
       document.getElementById("clearDoneBtn").addEventListener("click", () => {
-        const toRemove = todos.filter((t) => t.goalId === activeGoalId && t.done);
-        toRemove.forEach((t) => removeTodoFromStorage(t.id));
-        todos = todos.filter((t) => !(t.goalId === activeGoalId && t.done));
-        render();
+        todos.filter((t) => t.done).forEach((t) => removeTodo(t.id));
+        todos = todos.filter((t) => !t.done);
+        renderTodos();
+      });
+
+      // Habit Events
+      document.getElementById("addHabitForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("habitInput");
+        const text = input.value.trim();
+        if (!text) return;
+        localStorage.setItem(HABIT_INIT_KEY, "1");
+        const habit = {
+          id: uid("h_"),
+          text,
+          history: {},
+          createdAt: Date.now()
+        };
+        habits.push(habit);
+        saveHabit(habit);
+        input.value = "";
+        renderHabits();
       });
 
       loadFromStorage();
-      render();
+      renderGoals();
+      renderTodos();
+      renderHabits();
     })();
   </script>
-
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
